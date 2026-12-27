@@ -1,210 +1,161 @@
-# Cisco Packet Tracer: Small Office Email Network
+# Cisco Packet Tracer – Small Office Network with Email Server
 
-## Table of Contents
+## 📌 Project Overview
 
-1. [Project Overview](#project-overview)
-2. [Required Devices](#required-devices)
-3. [Network Topology](#network-topology)
-4. [Network Addressing](#network-addressing)
-5. [Email Server Settings](#email-server-settings)
-6. [Email User Accounts](#email-user-accounts)
-7. [Admin Laptop Configuration](#admin-laptop-configuration)
-8. [User Laptop Configuration](#user-laptop-configuration)
-9. [Connectivity Testing](#connectivity-testing)
-10. [Email Testing](#email-testing)
-11. [Troubleshooting](#troubleshooting)
-12. [Project Outcome](#project-outcome)
-13. [Skills Learned](#skills-learned)
-14. [Project Files](#project-files)
-15. [Project Details](#project-details)
+This project demonstrates how to create a small Local Area Network (LAN) using Cisco Packet Tracer.
 
-## Project Overview
+The network consists of one switch, two laptops, and one email server. Both laptops are connected through a switch and communicate with each other using a centralized email server.
 
-This project demonstrates a small Local Area Network (LAN) created in Cisco Packet Tracer. It includes one switch, two laptops, and one email server.
+The main objective of this project is to configure a basic network and enable email communication between two users using SMTP and POP3 services.
 
-Both laptops connect through the switch and communicate using the centralized email server:
+## 🖥️ Network Topology
 
-- **SMTP** sends email.
-- **POP3** receives email.
+![Network Topology](network-topology.webp)
 
-## Required Devices
+### Devices Used
 
 | Device | Quantity |
 |---|---:|
-| Cisco switch | 1 |
+| Cisco Switch | 1 |
 | Laptop | 2 |
 | Server | 1 |
-| Ethernet cable | 3 |
+| Ethernet Cables | 3 |
 
-## Network Topology
+## 🌐 IP Addressing Configuration
 
-![Network topology](network-topology.webp)
-
-The network has the following basic structure:
-
-```text
-Admin Laptop ─────┐
-                  ├─── Switch ─── Email Server
-User Laptop  ─────┘
-```
-
-## Network Addressing
-
-### IP Address Table
+The following IP addressing scheme was used for the network:
 
 | Device | IP Address | Subnet Mask |
 |---|---|---|
-| Email server | `192.168.10.10` | `255.255.255.0` |
-| Admin laptop | `192.168.10.11` | `255.255.255.0` |
-| User laptop | `192.168.10.12` | `255.255.255.0` |
-| Switch | Not required | — |
+| Email Server | 192.168.10.10 | 255.255.255.0 |
+| Admin Laptop | 192.168.10.11 | 255.255.255.0 |
+| User Laptop | 192.168.10.12 | 255.255.255.0 |
+| Switch | Not Required | - |
 
-### Network Information
+**Network Details:**
+- Network Address: `192.168.10.0/24`
+- Default Gateway: Not configured (isolated LAN)
+- DNS Server: `192.168.10.10`
 
-| Setting | Value |
+## ⚙️ Email Server Configuration
+
+The server was configured to provide email services to both laptops.
+
+### Email Services
+
+- SMTP: Enabled
+- POP3: Enabled
+- Domain Name: `mynetwork.local`
+
+### Email User Accounts
+
+Two email accounts were created on the email server:
+
+| User | Email Address |
 |---|---|
-| Network address | `192.168.10.0/24` |
-| Default gateway | Not configured; this is an isolated LAN |
-| DNS server | `192.168.10.10` |
+| Admin | admin@mynetwork.local |
+| User | user@mynetwork.local |
 
-## Email Server Settings
+Each user was assigned a username and password on the server.
 
-Open the Email Server and configure the following settings under **Services → Email**:
+## 💻 Email Client Configuration
 
-| Setting | Value |
-|---|---|
-| Domain | `mynetwork.com` |
-| SMTP | Enabled |
-| POP3 | Enabled |
-| DNS server | `192.168.10.10` |
+Both laptops were configured to communicate with the email server.
 
-## Email User Accounts
+### Admin Laptop
 
-Create the following accounts on the email server:
+- Email Address: `admin@mynetwork.local`
+- Incoming Mail Server: `192.168.10.10`
+- Outgoing Mail Server: `192.168.10.10`
+- Username: `admin`
 
-| User | Email Address | Username |
-|---|---|---|
-| Admin | `admin@mynetwork.com` | `admin` |
-| User | `user@mynetwork.com` | `user` |
+### User Laptop
 
-Assign a password to each account and verify that both accounts are saved correctly before testing email communication.
+- Email Address: `user@mynetwork.local`
+- Incoming Mail Server: `192.168.10.10`
+- Outgoing Mail Server: `192.168.10.10`
+- Username: `user`
 
-## Admin Laptop Configuration
+## 🧪 Network Testing
 
-Open the Admin laptop and configure these email settings:
+The following tests were performed to verify network connectivity and email communication.
 
-| Setting | Value |
-|---|---|
-| Email address | `admin@mynetwork.com` |
-| Incoming mail server | `192.168.10.10` |
-| Outgoing mail server | `192.168.10.10` |
-| Username | `admin` |
+1. Used the `ping` command to test connectivity between laptops and the email server.
+2. Verified connectivity between both laptops.
+3. Configured SMTP and POP3 services on the email server.
+4. Sent an email from the Admin laptop to the User laptop.
+5. Verified that the User laptop successfully received the email.
+6. Tested email communication in the reverse direction.
 
-Enter the password assigned to the Admin account.
+### Ping Commands
 
-## User Laptop Configuration
-
-Open the User laptop and configure these email settings:
-
-| Setting | Value |
-|---|---|
-| Email address | `user@mynetwork.com` |
-| Incoming mail server | `192.168.10.10` |
-| Outgoing mail server | `192.168.10.10` |
-| Username | `user` |
-
-Enter the password assigned to the User account.
-
-## Connectivity Testing
-
-Open the Command Prompt on a laptop and run:
-
-```text
+```bash
 ping 192.168.10.10
 ping 192.168.10.11
 ping 192.168.10.12
 ```
 
-Confirm that replies are received from the email server and both laptops.
+## 🐛 Problem Faced and Solution
 
-## Email Testing
+### Problem: SMTP/POP3 Authentication Failure
 
-### Send an Email
+During the configuration process, I encountered an authentication error when trying to send and receive emails between the two laptops.
 
-1. Open the email application on the Admin laptop.
-2. Compose an email addressed to `user@mynetwork.com`.
-3. Send the email.
-4. Open the User laptop inbox.
-5. Verify that the email was received.
+The error indicated that SMTP or POP3 authentication had failed.
 
-### Test in the Reverse Direction
+### Cause
 
-1. Open the email application on the User laptop.
-2. Compose an email addressed to `admin@mynetwork.com`.
-3. Send the email.
-4. Open the Admin laptop inbox.
-5. Verify that the reply was received.
+While configuring the email server, I created two user accounts but accidentally saved only one user account. The second user account was not successfully added to the email server.
 
-## Troubleshooting
+As a result, the email server could not authenticate the user whose account had not been saved.
 
-### SMTP/POP3 Authentication Failure
+### Solution
 
-#### Problem
+I identified the issue by checking the email server's user account list.
 
-The email server rejected an SMTP or POP3 login.
+Then I:
+1. Opened the Email Server.
+2. Navigated to Services → EMAIL.
+3. Checked the existing user accounts.
+4. Added the missing user account correctly.
+5. Verified the username and password.
+6. Tested email communication again.
 
-#### Cause
+After adding the missing account, the authentication problem was resolved, and email communication worked successfully.
 
-One or more email accounts were not saved correctly on the server. The server could not authenticate a user whose account was missing.
+## 🎯 Project Outcome
 
-#### Solution
+Successfully created a small LAN using Cisco Packet Tracer.
 
-1. Open the Email Server.
-2. Go to **Services → Email**.
-3. Review the configured user accounts.
-4. Add or recreate any missing account.
-5. Verify the username and password.
-6. Save the account.
-7. Repeat the connectivity and email tests.
+- Connected two laptops and one email server through a switch.
+- Configured static IP addresses.
+- Enabled SMTP and POP3 email services.
+- Created two email user accounts.
+- Successfully established email communication between both laptops.
+- Troubleshot and resolved an email authentication issue.
 
-Email communication works successfully after both accounts are saved correctly.
+## 📚 Skills Learned
 
-## Project Outcome
-
-The project successfully demonstrated:
-
-- LAN construction in Cisco Packet Tracer
-- Static IP address configuration
-- Switch-based device connectivity
-- SMTP and POP3 email service configuration
-- Email account creation
-- Email communication in both directions
-- Troubleshooting of an authentication error
-
-## Skills Learned
-
-- Computer networking fundamentals
-- LAN configuration
-- IP addressing and subnetting
+- Basic Computer Networking
+- LAN Configuration
+- IP Addressing and Subnetting
 - Cisco Packet Tracer
-- Switch connectivity
-- Email server configuration
+- Switch Connectivity
+- Email Server Configuration
 - SMTP and POP3
-- Network troubleshooting
-- Authentication error resolution
+- Network Troubleshooting
+- Authentication Error Resolution
 
-## Project Files
+## 📁 Project Files
 
-| File | Description |
-|---|---|
-| `topology.pkt` | Cisco Packet Tracer project file |
-| `network-topology.webp` | Network topology image |
-| `README.md.txt` | Project documentation |
+- `topology.pkt` – Cisco Packet Tracer project file.
+- `network-topology.webp` – Network topology screenshot.
+- `README.md` – Project documentation.
 
-## Project Details
+---
 
-| Detail | Value |
-|---|---|
-| Tool | Cisco Packet Tracer |
-| Project type | Computer networking / LAN / Email server |
-| Author | Musabbirhossain1 |
+**Tools Used:** Cisco Packet Tracer
+
+**Project Type:** Computer Networking / LAN / Email Server
+
+**Author:** [Your GitHub Username]
