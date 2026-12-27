@@ -1,20 +1,33 @@
 # Cisco Packet Tracer: Small Office Email Network
 
+## Table of Contents
+
+1. [Project Overview](#project-overview)
+2. [Required Devices](#required-devices)
+3. [Network Topology](#network-topology)
+4. [Network Addressing](#network-addressing)
+5. [Email Server Settings](#email-server-settings)
+6. [Email User Accounts](#email-user-accounts)
+7. [Admin Laptop Configuration](#admin-laptop-configuration)
+8. [User Laptop Configuration](#user-laptop-configuration)
+9. [Connectivity Testing](#connectivity-testing)
+10. [Email Testing](#email-testing)
+11. [Troubleshooting](#troubleshooting)
+12. [Project Outcome](#project-outcome)
+13. [Skills Learned](#skills-learned)
+14. [Project Files](#project-files)
+15. [Project Details](#project-details)
+
 ## Project Overview
 
-This project demonstrates a small Local Area Network (LAN) built in Cisco Packet Tracer. The network includes:
+This project demonstrates a small Local Area Network (LAN) created in Cisco Packet Tracer. It includes one switch, two laptops, and one email server.
 
-- One switch
-- Two laptops
-- One email server
+Both laptops connect through the switch and communicate using the centralized email server:
 
-Both laptops connect to the switch and communicate through the centralized email server. SMTP is used for sending email, while POP3 is used for receiving email.
+- **SMTP** sends email.
+- **POP3** receives email.
 
-## Network Topology
-
-![Network topology](network-topology.webp)
-
-### Devices
+## Required Devices
 
 | Device | Quantity |
 |---|---:|
@@ -23,7 +36,21 @@ Both laptops connect to the switch and communicate through the centralized email
 | Server | 1 |
 | Ethernet cable | 3 |
 
-## IP Addressing
+## Network Topology
+
+![Network topology](network-topology.webp)
+
+The network has the following basic structure:
+
+```text
+Admin Laptop ─────┐
+                  ├─── Switch ─── Email Server
+User Laptop  ─────┘
+```
+
+## Network Addressing
+
+### IP Address Table
 
 | Device | IP Address | Subnet Mask |
 |---|---|---|
@@ -34,33 +61,37 @@ Both laptops connect to the switch and communicate through the centralized email
 
 ### Network Information
 
-- Network address: `192.168.10.0/24`
-- Default gateway: Not configured because this is an isolated LAN
-- DNS server: `192.168.10.10`
+| Setting | Value |
+|---|---|
+| Network address | `192.168.10.0/24` |
+| Default gateway | Not configured; this is an isolated LAN |
+| DNS server | `192.168.10.10` |
 
-## Email Server Configuration
+## Email Server Settings
 
-Configure the server with the following settings:
+Open the Email Server and configure the following settings under **Services → Email**:
 
-- **Domain:** `mynetwork.com`
-- **SMTP:** Enabled
-- **POP3:** Enabled
-- **DNS:** `192.168.10.10`
+| Setting | Value |
+|---|---|
+| Domain | `mynetwork.com` |
+| SMTP | Enabled |
+| POP3 | Enabled |
+| DNS server | `192.168.10.10` |
 
-### Email Accounts
+## Email User Accounts
+
+Create the following accounts on the email server:
 
 | User | Email Address | Username |
 |---|---|---|
 | Admin | `admin@mynetwork.com` | `admin` |
 | User | `user@mynetwork.com` | `user` |
 
-Create each account under **Services → Email** on the server and assign a username and password.
+Assign a password to each account and verify that both accounts are saved correctly before testing email communication.
 
-## Laptop Configuration
+## Admin Laptop Configuration
 
-Use the server IP address, `192.168.10.10`, as both the incoming and outgoing mail server on each laptop.
-
-### Admin Laptop
+Open the Admin laptop and configure these email settings:
 
 | Setting | Value |
 |---|---|
@@ -69,7 +100,11 @@ Use the server IP address, `192.168.10.10`, as both the incoming and outgoing ma
 | Outgoing mail server | `192.168.10.10` |
 | Username | `admin` |
 
-### User Laptop
+Enter the password assigned to the Admin account.
+
+## User Laptop Configuration
+
+Open the User laptop and configure these email settings:
 
 | Setting | Value |
 |---|---|
@@ -78,9 +113,9 @@ Use the server IP address, `192.168.10.10`, as both the incoming and outgoing ma
 | Outgoing mail server | `192.168.10.10` |
 | Username | `user` |
 
-## Testing the Network
+Enter the password assigned to the User account.
 
-### 1. Test Connectivity
+## Connectivity Testing
 
 Open the Command Prompt on a laptop and run:
 
@@ -90,34 +125,49 @@ ping 192.168.10.11
 ping 192.168.10.12
 ```
 
-Confirm that replies are received from the server and the other laptop.
+Confirm that replies are received from the email server and both laptops.
 
-### 2. Test Email Communication
+## Email Testing
 
-1. On the Admin laptop, open the email application.
+### Send an Email
+
+1. Open the email application on the Admin laptop.
 2. Compose an email addressed to `user@mynetwork.com`.
 3. Send the email.
-4. On the User laptop, open the inbox and verify that the email was received.
-5. Repeat the test in the opposite direction.
+4. Open the User laptop inbox.
+5. Verify that the email was received.
+
+### Test in the Reverse Direction
+
+1. Open the email application on the User laptop.
+2. Compose an email addressed to `admin@mynetwork.com`.
+3. Send the email.
+4. Open the Admin laptop inbox.
+5. Verify that the reply was received.
 
 ## Troubleshooting
 
-### Authentication Failure
+### SMTP/POP3 Authentication Failure
 
-**Problem:** The email server rejected an SMTP or POP3 login.
+#### Problem
 
-**Cause:** The server accounts were not saved correctly. One account was missing from the email server, so the user could not be authenticated.
+The email server rejected an SMTP or POP3 login.
 
-**Solution:**
+#### Cause
+
+One or more email accounts were not saved correctly on the server. The server could not authenticate a user whose account was missing.
+
+#### Solution
 
 1. Open the Email Server.
 2. Go to **Services → Email**.
-3. Review the list of configured accounts.
-4. Add any missing account.
+3. Review the configured user accounts.
+4. Add or recreate any missing account.
 5. Verify the username and password.
-6. Repeat the email send-and-receive test.
+6. Save the account.
+7. Repeat the connectivity and email tests.
 
-After both accounts were added and saved correctly, authentication and email communication worked successfully.
+Email communication works successfully after both accounts are saved correctly.
 
 ## Project Outcome
 
@@ -128,7 +178,7 @@ The project successfully demonstrated:
 - Switch-based device connectivity
 - SMTP and POP3 email service configuration
 - Email account creation
-- Two-way email communication
+- Email communication in both directions
 - Troubleshooting of an authentication error
 
 ## Skills Learned
@@ -153,6 +203,8 @@ The project successfully demonstrated:
 
 ## Project Details
 
-- **Tool:** Cisco Packet Tracer
-- **Project type:** Computer networking, LAN, and email server
-- **Author:** Musabbirhossain1
+| Detail | Value |
+|---|---|
+| Tool | Cisco Packet Tracer |
+| Project type | Computer networking / LAN / Email server |
+| Author | Musabbirhossain1 |
