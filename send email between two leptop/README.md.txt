@@ -45,7 +45,7 @@ The server was configured to provide email services to both laptops.
 
 - SMTP: Enabled
 - POP3: Enabled
-- Domain Name: `mynetwork.local`
+- Domain Name: `mynetwork.com`
 
 ### Email User Accounts
 
@@ -53,8 +53,8 @@ Two email accounts were created on the email server:
 
 | User | Email Address |
 |---|---|
-| Admin | admin@mynetwork.local |
-| User | user@mynetwork.local |
+| Admin | admin@mynetwork.com |
+| User | user@mynetwork.com |
 
 Each user was assigned a username and password on the server.
 
@@ -64,14 +64,14 @@ Both laptops were configured to communicate with the email server.
 
 ### Admin Laptop
 
-- Email Address: `admin@mynetwork.local`
+- Email Address: `admin@mynetwork.com`
 - Incoming Mail Server: `192.168.10.10`
 - Outgoing Mail Server: `192.168.10.10`
 - Username: `admin`
 
 ### User Laptop
 
-- Email Address: `user@mynetwork.local`
+- Email Address: `user@mynetwork.com`
 - Incoming Mail Server: `192.168.10.10`
 - Outgoing Mail Server: `192.168.10.10`
 - Username: `user`
@@ -158,4 +158,4 @@ Successfully created a small LAN using Cisco Packet Tracer.
 
 **Project Type:** Computer Networking / LAN / Email Server
 
-**Author:** [Your GitHub Username]
+**Author:** Musabbirhossain1
